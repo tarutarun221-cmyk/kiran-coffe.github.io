@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kiran Coffee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --bg:#f5f5f5;
+    --card:#ffffff;
+    --text:#000;
+    --primary:#6f4e37;
+}
+.dark{
+    --bg:#121212;
+    --card:#1e1e1e;
+    --text:#fff;
+    --primary:#c19a6b;
+}
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ---------- LOGIN ---------- */
+#loginPage{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#6f4e37,#c19a6b);
+}
+
+.login-box{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+}
+
+.login-box input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+.login-box button{
+    width:100%;
+    padding:10px;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* ---------- HEADER ---------- */
+header{
+    background:var(--primary);
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header button{
+    background:white;
+    color:black;
+    border:none;
+    padding:6px 12px;
+    border-radius:8px;
+}
+
+/* ---------- COFFEE ---------- */
+.coffee-container{
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.coffee-card{
+    background:var(--card);
+    border-radius:15px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.coffee-card img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+.coffee-card button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:20px;
+    margin-top:8px;
+}
+
+/* ---------- MODAL ---------- */
+#modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-box{
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+}
+
+.modal-box select,
+.modal-box input{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div class="login-box">
+        <h2>KIRAN COFFEE ☕</h2>
+        <input id="user" placeholder="Username">
+        <input id="pass" type="password" placeholder="Password">
+        <input id="otp" placeholder="Enter OTP (1234)">
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none;">
+<header>
+    <span>☕ Kiran Coffee</span>
+    <button onclick="toggleDark()">🌙</button>
+</header>
+
+<div class="coffee-container">
+    <div class="coffee-card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+        <h3>Espresso</h3>
+        <p>₹120</p>
+        <button onclick="order('Espresso',120)">Book</button>
+    </div>
+
+    <div class="coffee-card">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+        <h3>Latte</h3>
+        <p>₹150</p>
+        <button onclick="order('Latte',150)">Book</button>
+    </div>
+
+    <div class="coffee-card">
+        <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+        <h3>Cappuccino</h3>
+        <p>₹170</p>
+        <button onclick="order('Cappuccino',170)">Book</button>
+    </div>
+
+    <div class="coffee-card">
+        <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13">
+        <h3>Mocha</h3>
+        <p>₹190</p>
+        <button onclick="order('Mocha',190)">Book</button>
+    </div>
+</div>
+</div>
+
+<!-- PAYMENT -->
+<div id="modal">
+    <div class="modal-box">
+        <h3 id="cname"></h3>
+        <input type="number" id="qty" value="1" min="1">
+        <select id="pay">
+            <option>UPI</option>
+            <option>Debit Card</option>
+            <option>Credit Card</option>
+            <option>Cash</option>
+        </select>
+        <button onclick="payNow()">Pay</button>
+    </div>
+</div>
+
+<script>
+let coffee="", price=0;
+
+function login(){
+    if(user.value && pass.value && otp.value=="1234"){
+        loginPage.style.display="none";
+        dashboard.style.display="block";
+    } else alert("Invalid login / OTP");
+}
+
+function order(c,p){
+    coffee=c; price=p;
+    cname.innerText=c;
+    modal.style.display="flex";
+}
+
+function payNow(){
+    let q=qty.value;
+    let total=q*price;
+    alert(`✅ ORDER SUCCESS
+Coffee: ${coffee}
+Qty: ${q}
+Total: ₹${total}
+Payment: ${pay.value}`);
+    modal.style.display="none";
+}
+
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
